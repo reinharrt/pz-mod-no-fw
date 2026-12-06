@@ -6,30 +6,62 @@ An unofficial Project Zomboid Build 42 mod that caps multiplayer time accelerati
 
 **Status:** logic tested with mock APIs; live multiplayer and compatibility across Build 42 releases remain unverified.
 
-## Install locally
+## Download and install
 
-1. Download this repository as a ZIP, extract it, and rename `pz-mod-no-fw-main` to `NoFastForwardMP`.
-2. Copy that folder into `%UserProfile%/Zomboid/mods/` on Windows or `~/Zomboid/mods/` on Linux. Install the same copy on the server and every client.
-3. Check the folder layout:
+Download **[NoFastForwardMP-v0.1.0.zip](https://github.com/reinharrt/pz-mod-no-fw/releases/download/v0.1.0/NoFastForwardMP-v0.1.0.zip)** from [Releases](https://github.com/reinharrt/pz-mod-no-fw/releases). Use the named mod ZIP under **Assets**, rather than GitHub's automatically generated **Source code** archives.
+
+This is an initial preview release. Live multiplayer testing is still needed.
+
+### 1. Copy the mod folder
+
+1. Extract `NoFastForwardMP-v0.1.0.zip`. It contains a folder already named `NoFastForwardMP`; no renaming is needed.
+2. On Windows, press **Win + R**, enter `%UserProfile%/Zomboid`, then open or create `mods`. On Linux, use `~/Zomboid/mods/`.
+3. Copy the entire extracted `NoFastForwardMP` folder into `mods` on the host/server and every player's computer. Use the same release everywhere.
+
+The final layout must be:
 
 ```text
-Zomboid/mods/NoFastForwardMP/
-├── mod.info
-├── common/
-└── 42/
-    ├── mod.info
-    └── media/lua/shared/NoFastForwardMP.lua
+Zomboid/
+└── mods/
+    ├── SomeOtherMod/
+    │   └── ...
+    └── NoFastForwardMP/
+        ├── mod.info
+        ├── common/
+        └── 42/
+            ├── mod.info
+            └── media/lua/shared/NoFastForwardMP.lua
 ```
 
-For a hosted game, enable **No Fast Forward MP** in the server's Mods settings. For a dedicated server, append its ID to the active server profile's `Mods=` list. Keep existing IDs, separated by semicolons:
+Keep both `mod.info` files in their original locations. Do not paste their contents into another mod's `mod.info`. Keep the folder named `42`: it selects the Build 42 files. Avoid an extra nested `NoFastForwardMP/NoFastForwardMP/` folder.
+
+Use the player's/server's **Zomboid user-data folder**, not the Steam game installation folder.
+
+### 2. Enable it on the server
+
+**Hosting from the game:** stop the server, open **Host**, select your server profile, then open **Manage Settings > Edit Selected Settings > Mods**. Add **No Fast Forward MP**, save, and start the server again. Menu labels may vary by build.
+
+**Dedicated server:** stop the server and edit `Zomboid/Server/<server-name>.ini` for the profile you actually start. Add the mod ID to the existing `Mods=` line, separated by a semicolon:
 
 ```ini
-Mods=ExistingMod;NoFastForwardMP
+Mods=SomeOtherMod;NoFastForwardMP
 ```
 
-With no other mods, use `Mods=NoFastForwardMP`. Restart the server and reconnect all players.
+If there are no other mods:
 
-This mod is not published on Steam Workshop and has no Workshop ID. Local installation does not automatically download the mod to players.
+```ini
+Mods=NoFastForwardMP
+```
+
+Edit the existing line instead of adding a second `Mods=` line. Start the server again and reconnect all players.
+
+### 3. Check the installation
+
+Compare clock speed while awake, while everyone sleeps, and after waking. It should not accelerate above the normal rate. If the mod is missing from the Mods list, check the folder layout, restart the game, and confirm that you are using Build 42.
+
+The mod is not published on Steam Workshop and has **no Workshop ID**. Do not add its name or ID to `WorkshopItems=`. Every player must install it manually; the server will not download this local mod for them.
+
+To update, stop the server/game and replace only the `NoFastForwardMP` folder with the new release on every machine. Leave other mods in place.
 
 ## How it works
 

@@ -5,3 +5,4 @@ Thumbs.db
 *.pem
 *.key
 id_ed25519*
+dist/
