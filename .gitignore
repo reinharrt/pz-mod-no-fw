@@ -6,3 +6,7 @@ Thumbs.db
 *.key
 id_ed25519*
 dist/
+/RESEARCH.md
+/research/
+/notes/
+/*.local.md

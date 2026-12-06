@@ -15,6 +15,8 @@ A Project Zomboid Build 42 single-player mod that blocks fast-forward whenever y
 5. Restart the game. Enable **No Fast Forward Solo** in the main-menu Mods list.
 6. For an existing save, open **Load**, select the save, open **More > Choose Mods**, enable **No Fast Forward Solo**, apply, and load the save. Labels may vary by build. Enabling a mod only in the main-menu list may not enable it for an existing save.
 
+The release ZIP contains only runtime files, `LICENSE`, and `NOTICE`. README, research notes, tests, and packaging tools are excluded.
+
 Expected layout:
 
 ```text
@@ -58,7 +60,7 @@ If the line is missing, confirm that the mod is enabled for that save and that t
 
 Build 42 only. Disable other automatic time-control mods, or load this mod after them. A mod that replaces the game loop or registers later speed-changing callbacks can conflict. This is a gameplay restriction, not anti-cheat; it does not undo mods that directly shorten actions or change XP.
 
-## Tests and research
+## Tests
 
 Run from the repository root with Lua 5.1 or LuaJIT:
 
@@ -68,7 +70,17 @@ luajit tests/speed_guard.lua
 
 Tests cover solo idle/action speed selections, mismatched control/multiplier state, a competing earlier tick callback, sleep/wake behavior, pause, slow motion, and unchanged multiplayer behavior. They load the actual mod file. They also check awake/sleep HUD visibility, the debug speed bar, a missing HUD, and unchanged multiplayer HUD visibility. The previous v0.3.0 script fails the new awake-HUD regression.
 
-[RESEARCH.md](RESEARCH.md) records the existing mods, official API references, and installed game code inspected for this revision. No code from another mod is included.
+The installed game APIs and existing time-control implementations were reviewed. No code from another mod is included. Research notes are local and excluded from Git.
+
+## Package a release
+
+From the repository root:
+
+```sh
+python3 scripts/package_release.py v0.3.1
+```
+
+The runtime ZIP and SHA-256 checksum are written to ignored `dist/`. Packaging uses an explicit file list so development files cannot enter the deployment archive.
 
 ## Uninstall
 
