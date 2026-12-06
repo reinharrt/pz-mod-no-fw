@@ -9,8 +9,8 @@ This repository distributes its own Lua script, tests, metadata, and documentati
 
 Reviewed on 2026-12-06:
 
-- [Project Zomboid Modding Policy](https://projectzomboid.com/blog/modding-policy/) — page marked 04/10/2022.
-- [Project Zomboid Terms and Conditions](https://projectzomboid.com/blog/support/terms-conditions/) — page marked 6 October 2022.
+- [Project Zomboid Modding Policy](https://projectzomboid.com/blog/modding-policy/) - page marked 04/10/2022.
+- [Project Zomboid Terms and Conditions](https://projectzomboid.com/blog/support/terms-conditions/) - page marked 6 October 2022.
 
 The policy permits modding subject to its restrictions, reserves ownership of the game to The Indie Stone, and grants The Indie Stone rights in mods. It restricts selling access to mods and donor-exclusive content, prohibits official branding, and requires permission and attribution for third-party materials and public or unlisted modpacks. The Terms also prohibit distributing the game itself and restrict monetisation of exclusive server content.
 
