@@ -1,6 +1,6 @@
 # No Fast Forward Solo
 
-A Project Zomboid Build 42 single-player mod that blocks fast-forward whenever you are awake, including standing idle, reading, crafting, or waiting. Native sleep fast-forward still works. Pause and normal speed remain available. Multiplayer is unchanged.
+A Project Zomboid Build 42 single-player mod that blocks fast-forward whenever you are awake, including standing idle, reading, crafting, or waiting. Its three fast-forward HUD buttons are hidden while awake and restored during sleep. Native sleep fast-forward still works. Pause and normal speed remain available. Multiplayer is unchanged.
 
 **Mod ID:** `NoFastForwardSolo`
 
@@ -8,7 +8,7 @@ A Project Zomboid Build 42 single-player mod that blocks fast-forward whenever y
 
 ## Download and install
 
-1. Download **[NoFastForwardSolo-v0.3.0.zip](https://github.com/reinharrt/pz-mod-no-fw/releases/download/v0.3.0/NoFastForwardSolo-v0.3.0.zip)** from [Releases](https://github.com/reinharrt/pz-mod-no-fw/releases). Choose the named ZIP under **Assets**, not a Source code archive.
+1. Download **[NoFastForwardSolo-v0.3.1.zip](https://github.com/reinharrt/pz-mod-no-fw/releases/download/v0.3.1/NoFastForwardSolo-v0.3.1.zip)** from [Releases](https://github.com/reinharrt/pz-mod-no-fw/releases). Choose the named ZIP under **Assets**, not a Source code archive.
 2. Extract it. The ZIP already contains a folder named **NoFastForwardSolo**.
 3. On Windows, press **Win + R**, enter `%UserProfile%/Zomboid`, then open or create `mods`. On Linux, use `~/Zomboid/mods/`.
 4. Copy the entire extracted **NoFastForwardSolo** folder into `mods`. Keep other mods in their own folders.
@@ -38,21 +38,21 @@ Disable **No Fast Forward MP** and remove its old `NoFastForwardMP` folder while
 
 ## Behavior
 
-- Awake: selecting any fast-forward level returns speed controls and the base time multiplier to normal on the next guard callback, even when no action is running.
-- Sleeping: the game's native automatic sleep acceleration remains active. The mod does not modify sleep mechanics or day length.
-- Waking: awake fast-forward is blocked again.
-- Pause and slow motion: preserved when no acceleration is active.
+- Awake: the three fast-forward buttons are hidden. Selecting a fast-forward level through another input still returns speed controls and the base time multiplier to normal on the next guard callback, even when no action is running.
+- Sleeping: the three buttons are restored, and the game's native automatic sleep acceleration remains active. The mod does not modify sleep mechanics or day length.
+- Waking: fast-forward buttons are hidden again and awake fast-forward remains blocked.
+- Pause/play buttons stay visible. Pause and slow motion are preserved when no acceleration is active.
 - Multiplayer: left unchanged.
 
-The guard runs in `OnTickEvenPaused` and at the end of the initially registered `OnTick` callbacks. It resets both the selected speed-control state and the time multiplier. This covers the standard speed selections made by the clock buttons, F4-F6, and the controller wheel; it does not hide those controls.
+The guard runs in `OnTickEvenPaused` and at the end of the initially registered `OnTick` callbacks. It resets both the selected speed-control state and the time multiplier. This covers the standard speed selections made by the clock buttons, F4-F6, and the controller wheel; only the three fast-forward buttons are hidden while awake. Pause/play, the clock, and the rest of the HUD remain visible.
 
 At save start, look for this line in `Zomboid/console.txt`:
 
 ```text
-[NoFastForwardSolo] v0.3.0 active: awake fast-forward blocked; native sleep allowed
+[NoFastForwardSolo] v0.3.1 active: awake fast-forward buttons hidden; native sleep allowed
 ```
 
-If the line is missing, confirm that the mod is enabled for that save and that the folder layout is correct. To check behavior, stand still and try every fast-forward level, repeat while reading or crafting, then sleep and wake up. Pause should still work.
+If the line is missing, confirm that the mod is enabled for that save and that the folder layout is correct. To check behavior, stand still and confirm that the three fast-forward buttons are hidden while pause/play remain visible. Try F4-F6 while awake, repeat while reading or crafting, then sleep and wake up. Sleep should still accelerate and the buttons should hide again after waking. Pause should still work.
 
 ## Compatibility and limits
 
@@ -66,7 +66,7 @@ Run from the repository root with Lua 5.1 or LuaJIT:
 luajit tests/speed_guard.lua
 ```
 
-Tests cover solo idle/action speed selections, mismatched control/multiplier state, a competing earlier tick callback, sleep/wake behavior, pause, slow motion, and unchanged multiplayer behavior. They load the actual mod file. The previous v0.2.0 script fails the solo regression.
+Tests cover solo idle/action speed selections, mismatched control/multiplier state, a competing earlier tick callback, sleep/wake behavior, pause, slow motion, and unchanged multiplayer behavior. They load the actual mod file. They also check awake/sleep HUD visibility, the debug speed bar, a missing HUD, and unchanged multiplayer HUD visibility. The previous v0.3.0 script fails the new awake-HUD regression.
 
 [RESEARCH.md](RESEARCH.md) records the existing mods, official API references, and installed game code inspected for this revision. No code from another mod is included.
 

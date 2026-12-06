@@ -19,6 +19,26 @@ function time:getMultiplier()
     return self.multiplier
 end
 
+local player = {}
+function getPlayer() return player end
+IsoPlayer = { allPlayersAsleep = function() return sleeping end }
+local function button()
+    return {
+        visible = true,
+        setVisible = function(self, value) self.visible = value end,
+    }
+end
+local buttons = { button(), button(), button(), button(), button() }
+local controls = {
+    getControls = function()
+        return {
+            size = function() return #buttons end,
+            get = function(_, index) return buttons[index + 1] end,
+        }
+    end,
+}
+UIManager = { getSpeedControls = function() return controls end }
+
 local function event()
     local callbacks = {}
     return {
@@ -52,6 +72,9 @@ for _, activity in ipairs({"idle", "reading", "crafting", "waiting"}) do
         speed, time.multiplier = selection[1], selection[2]
         Events.OnTickEvenPaused.trigger()
         assert(speed == 1 and time.multiplier == 1, activity .. ": awake fast-forward must stop")
+        assert(buttons[1].visible and buttons[2].visible, "pause and play must remain visible")
+        assert(not buttons[3].visible and not buttons[4].visible and not buttons[5].visible,
+            activity .. ": fast-forward HUD buttons must be hidden while awake")
     end
 end
 
@@ -74,9 +97,30 @@ sleeping = true
 speed, time.multiplier = 4, 40
 Events.OnTickEvenPaused.trigger()
 assert(time:getMultiplier() == 200, "native sleep acceleration must remain active")
+assert(buttons[3].visible and buttons[4].visible and buttons[5].visible,
+    "sleeping restores fast-forward HUD buttons")
 sleeping = false
 Events.OnTickEvenPaused.trigger()
 assert(speed == 1 and time:getMultiplier() == 1, "waking must return to normal speed")
+assert(not buttons[3].visible and not buttons[4].visible and not buttons[5].visible,
+    "waking hides fast-forward HUD buttons again")
+
+local nativeButtons = buttons
+buttons = { button(), button(), button(), button(), button(), button() }
+Events.OnTickEvenPaused.trigger()
+assert(buttons[1].visible and buttons[2].visible and buttons[3].visible,
+    "debug step, pause, and play stay visible on the debug speed bar")
+assert(not buttons[4].visible and not buttons[5].visible and not buttons[6].visible,
+    "debug speed bar hides only fast-forward")
+buttons = nativeButtons
+
+local savedControls = controls
+controls = nil
+Events.OnTickEvenPaused.trigger()
+controls = savedControls
+player = nil
+Events.OnTickEvenPaused.trigger()
+player = {}
 
 for _, mode in ipairs({"client", "server"}) do
     client, server = mode == "client", mode == "server"
@@ -86,6 +130,13 @@ for _, mode in ipairs({"client", "server"}) do
     Events.OnTick.trigger()
     assert(speed == 4 and time.multiplier == 40 and writes == 0, mode .. ": multiplayer must remain untouched")
 end
+for _, entry in ipairs(buttons) do entry.visible = true end
+client, server = true, false
+Events.OnTickEvenPaused.trigger()
+for _, entry in ipairs(buttons) do
+    assert(entry.visible, "multiplayer HUD must remain untouched")
+end
+
 local gameDir = os.getenv("PZ_GAME_DIR")
 if gameDir then
     client, server = false, false
@@ -114,4 +165,4 @@ if gameDir then
     assert(speed == 1, "vanilla resume must remain usable")
     print("PASS: installed vanilla F4-F6 handler and pause/resume")
 end
-print("PASS: actual solo script; idle/actions; speed controls; late tick; sleep/wake; pause; multiplayer unchanged")
+print("PASS: actual solo script; awake HUD hidden; pause/play visible; sleep/wake HUD; debug HUD; speed guard; multiplayer unchanged")

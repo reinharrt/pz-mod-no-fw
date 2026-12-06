@@ -1,5 +1,5 @@
 name=No Fast Forward Solo
 id=NoFastForwardSolo
 author=reinharrt
-description=Build 42 single-player mod. Blocks awake fast-forward while idle, reading, crafting, or waiting. Native sleep fast-forward remains enabled. Multiplayer is unchanged.
+description=Build 42 single-player mod. Hides fast-forward buttons while awake and blocks awake acceleration. Pause/play stay visible. Native sleep fast-forward remains enabled.
 url=https://github.com/reinharrt/pz-mod-no-fw
