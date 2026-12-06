@@ -63,7 +63,7 @@ Disable the mod on the server, restart, then remove its folder from the server a
 
 ## License and modpack permission
 
-Original code and documentation are under the [MIT License](LICENSE), copyright 2026 reinharrt. You may copy, modify, redistribute, and include this mod in public or unlisted modpacks while retaining the copyright and license notice. Credit **No Fast Forward MP — reinharrt** and link this repository in the modpack's mod list.
+Original code and documentation are under the [MIT License](LICENSE), copyright 2026 reinharrt. You may copy, modify, redistribute, and include this mod in public or unlisted modpacks while retaining the copyright and license notice. Credit **No Fast Forward MP | reinharrt** and link this repository in the modpack's mod list.
 
 This permission covers only this repository's original work. Project Zomboid remains the property of The Indie Stone. Use and distribution as a game mod remain subject to the game's policies; this repository's license does not waive them. See [NOTICE.md](NOTICE.md) for attribution and policy references.
 
