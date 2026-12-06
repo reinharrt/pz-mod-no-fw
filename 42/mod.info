@@ -1,5 +1,5 @@
-name=No Fast Forward MP
-id=NoFastForwardMP
+name=No Fast Forward Solo
+id=NoFastForwardSolo
 author=reinharrt
-description=Unofficial Build 42 mod. Blocks base time acceleration for multiplayer grinding while preserving native sleep fast-forward. Install on server and all clients.
+description=Build 42 single-player mod. Blocks awake fast-forward while idle, reading, crafting, or waiting. Native sleep fast-forward remains enabled. Multiplayer is unchanged.
 url=https://github.com/reinharrt/pz-mod-no-fw

@@ -1,6 +1,6 @@
 # Attribution and Project Zomboid policies
 
-No Fast Forward MP is an unofficial community mod maintained by reinharrt.
+No Fast Forward Solo is an unofficial community mod maintained by reinharrt.
 Project Zomboid and its assets belong to The Indie Stone.
 
 This repository distributes its own Lua script, tests, metadata, and documentation. It does not include Project Zomboid binaries, decompiled game source, artwork, music, or content from other mods.
