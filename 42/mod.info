@@ -1,5 +1,5 @@
 name=No Fast Forward MP
 id=NoFastForwardMP
 author=reinharrt
-description=Unofficial Build 42 mod. Caps multiplayer time acceleration, including sleep. Install on server and all clients. May conflict with other time mods.
+description=Unofficial Build 42 mod. Blocks base time acceleration for multiplayer grinding while preserving native sleep fast-forward. Install on server and all clients.
 url=https://github.com/reinharrt/pz-mod-no-fw

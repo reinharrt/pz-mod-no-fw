@@ -1,6 +1,6 @@
 # No Fast Forward MP
 
-An unofficial Project Zomboid Build 42 mod that caps multiplayer time acceleration at normal speed, including when all players sleep. Single player is unchanged.
+An unofficial Project Zomboid Build 42 mod that blocks base time acceleration used to speed up multiplayer grinding, while preserving native sleep fast-forward. Reading, crafting, and other awake activities run at the normal base rate. Single player is unchanged.
 
 **Mod ID:** `NoFastForwardMP`
 
@@ -8,13 +8,13 @@ An unofficial Project Zomboid Build 42 mod that caps multiplayer time accelerati
 
 ## Download and install
 
-Download **[NoFastForwardMP-v0.1.0.zip](https://github.com/reinharrt/pz-mod-no-fw/releases/download/v0.1.0/NoFastForwardMP-v0.1.0.zip)** from [Releases](https://github.com/reinharrt/pz-mod-no-fw/releases). Use the named mod ZIP under **Assets**, rather than GitHub's automatically generated **Source code** archives.
+Download **[NoFastForwardMP-v0.2.0.zip](https://github.com/reinharrt/pz-mod-no-fw/releases/download/v0.2.0/NoFastForwardMP-v0.2.0.zip)** from [Releases](https://github.com/reinharrt/pz-mod-no-fw/releases). Use the named mod ZIP under **Assets**, rather than GitHub's automatically generated **Source code** archives.
 
-This is an initial preview release. Live multiplayer testing is still needed.
+This is a preview release. Live multiplayer testing is still needed. Version 0.2.0 restores native sleep fast-forward; version 0.1.0 also suppressed sleep acceleration. Upgrade the server and every client together.
 
 ### 1. Copy the mod folder
 
-1. Extract `NoFastForwardMP-v0.1.0.zip`. It contains a folder already named `NoFastForwardMP`; no renaming is needed.
+1. Extract `NoFastForwardMP-v0.2.0.zip`. It contains a folder already named `NoFastForwardMP`; no renaming is needed.
 2. On Windows, press **Win + R**, enter `%UserProfile%/Zomboid`, then open or create `mods`. On Linux, use `~/Zomboid/mods/`.
 3. Copy the entire extracted `NoFastForwardMP` folder into `mods` on the host/server and every player's computer. Use the same release everywhere.
 
@@ -57,7 +57,7 @@ Edit the existing line instead of adding a second `Mods=` line. Start the server
 
 ### 3. Check the installation
 
-Compare clock speed while awake, while everyone sleeps, and after waking. It should not accelerate above the normal rate. If the mod is missing from the Mods list, check the folder layout, restart the game, and confirm that you are using Build 42.
+Check that reading or crafting while awake does not accelerate the base time rate. When everyone sleeps, native sleep fast-forward should still work if enabled in the server settings. After waking, awake activities should run at the normal base rate. If the mod is missing from the Mods list, check the folder layout, restart the game, and confirm that you are using Build 42.
 
 The mod is not published on Steam Workshop and has **no Workshop ID**. Do not add its name or ID to `WorkshopItems=`. Every player must install it manually; the server will not download this local mod for them.
 
@@ -65,13 +65,16 @@ To update, stop the server/game and replace only the `NoFastForwardMP` folder wi
 
 ## How it works
 
-On each multiplayer `OnTickEvenPaused` callback, the mod resets the base multiplier to 1, compares effective time speed against the FPS-adjusted normal rate, and compensates for acceleration above 1x. This accounts for the day-length factor used by sleep acceleration.
+On each multiplayer `OnTickEvenPaused` callback, the mod checks `getTrueMultiplier()` and resets values above 1 to 1. It leaves pause, slow motion, and an already normal base multiplier alone.
 
-Your day-length setting still determines the normal duration of a day. Effective rates below 1x are not increased. The mod does not edit game files or persist server configuration changes.
+The engine applies native sleep acceleration separately, so the mod leaves that factor intact. Sleep remains controlled by the server's sleep settings and `FastForwardMultiplier`; the mod does not enable sleeping or force acceleration when its native conditions are not met. Day length still follows the server settings.
+
+The mod does not edit game files or persist server configuration changes.
 
 ## Limitations and conflicts
 
-- Sleeping no longer skips the night quickly; players wait at the normal time rate.
+- This caps base time acceleration, not XP rates or the duration of individual timed actions. It does not block instant-action cheats or mods that accelerate actions without changing the base time multiplier.
+- It preserves the engine's native sleep acceleration only. A third-party sleep mod that uses the base multiplier can still conflict.
 - Other mods that change time multipliers may conflict. Use one time controller.
 - This is not anti-cheat and cannot stop modified clients from ignoring the script.
 - Speed changes after the callback may take one tick to correct.
@@ -85,9 +88,9 @@ Run from the repository root using Lua 5.1 or LuaJIT:
 luajit tests/speed_guard.lua
 ```
 
-The test loads the actual mod file with mock game APIs. It covers single player, server/client registration, sleep/wake transitions, day length, FPS variation, an externally changed base multiplier, and zero delta. It does not establish network synchronisation or full engine behaviour.
+The test loads the actual mod file with mock game APIs. It covers single player, server/client registration, blocked grinding acceleration, preserved sleep acceleration and sleep/wake transitions, pause, slow motion, day length, and FPS variation including zero. It does not establish network synchronisation or full engine behaviour.
 
-For an in-game check, compare clock speed while awake, while all players sleep, and after waking. Repeat with your server's day-length setting. Verify that single-player fast forward still works.
+For an in-game check, test reading or crafting while awake, native fast-forward while everyone sleeps, and normal awake speed after waking. Repeat with your server's day-length setting. Verify that single-player fast forward still works.
 
 ## Uninstall
 

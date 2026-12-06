@@ -1,3 +1,3 @@
 name=No Fast Forward MP
 id=NoFastForwardMP
-description=Caps effective multiplayer time acceleration at normal speed, including sleep. Enable on the server and all clients.
+description=Unofficial Build 42 mod. Blocks base time acceleration for multiplayer grinding while preserving native sleep fast-forward. Install on server and all clients.
