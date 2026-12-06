@@ -1,0 +1,3 @@
+name=No Fast Forward MP
+id=NoFastForwardMP
+description=Caps effective multiplayer time acceleration at normal speed, including sleep. Enable on the server and all clients.
